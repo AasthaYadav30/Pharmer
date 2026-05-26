@@ -1,0 +1,906 @@
+/* ================================
+   PHARMER — style.css
+   ================================
+   TABLE OF CONTENTS:
+   1. Reset & Base
+   2. Navbar
+   3. Hero
+   4. About
+   5. Features
+   6. News
+   7. Footer
+   8. Result Box (AI answers)
+================================ */
+
+
+/* ================================
+   1. RESET & BASE
+   Every browser adds its own default
+   spacing. This removes all of that
+   so our site looks the same everywhere.
+================================ */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+  }
+  
+  /* Makes the page scroll smoothly when
+     you click a nav link */
+  html {
+    scroll-behavior: smooth;
+  }
+  
+  body {
+    background: #ffffff;
+    color: #333333;
+  }
+  
+  
+  /* ================================
+     2. NAVBAR
+  ================================ */
+  
+  .navbar {
+    display: flex;              /* puts all items in a row */
+    align-items: center;        /* vertically centers them */
+    justify-content: space-between; /* logo left, links middle, buttons right */
+    padding: 16px 60px;         /* top-bottom: 16px, left-right: 60px */
+    background: #ffffff;
+    border-bottom: 1px solid #e8e8e8;
+    position: sticky;           /* navbar sticks to top when you scroll */
+    top: 0;                     /* sticks at the very top */
+    z-index: 100;               /* stays above everything else */
+  }
+  
+  /* LOGO (left side) */
+  .logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;                  /* space between icon and text */
+    text-decoration: none;
+  }
+  
+  .logo-icon {
+    width: 36px;
+    height: 36px;
+    background: #0a7c6a;        /* teal color */
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  
+  .logo-icon svg {
+    width: 20px;
+    height: 20px;
+    fill: #ffffff;
+  }
+  
+  .logo-text {
+    font-size: 18px;
+    font-weight: 600;
+    color: #0a7c6a;
+    letter-spacing: 1.5px;
+  }
+  
+  /* NAV LINKS (middle) */
+  .nav-links {
+    display: flex;
+    align-items: center;
+    gap: 32px;                  /* space between each link */
+    list-style: none;           /* removes the bullet dots from <ul> */
+  }
+  
+  .nav-links a {
+    text-decoration: none;      /* removes underline */
+    font-size: 13px;
+    color: #555555;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: color 0.2s;     /* smooth color change on hover */
+  }
+  
+  /* When you hover over a link */
+  .nav-links a:hover {
+    color: #0a7c6a;
+  }
+  
+  /* RIGHT SIDE (language + button) */
+  .nav-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+  }
+  
+  /* Language dropdown */
+  .lang-selector {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    border: 1px solid #dddddd;
+    border-radius: 6px;
+    padding: 6px 10px;
+    cursor: pointer;
+  }
+  
+  .lang-selector svg {
+    width: 14px;
+    height: 14px;
+    fill: #555555;
+  }
+  
+  .lang-selector select {
+    border: none;               /* removes default border */
+    outline: none;              /* removes focus ring */
+    font-size: 13px;
+    color: #555555;
+    background: transparent;
+    cursor: pointer;
+  }
+  
+  /* Consult button */
+  .consult-btn {
+    border: 1.5px solid #0a7c6a;
+    background: transparent;
+    color: #0a7c6a;
+    font-size: 12px;
+    padding: 8px 18px;
+    border-radius: 25px;        /* makes it pill shaped */
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  
+  .consult-btn:hover {
+    background: #0a7c6a;        /* fills with teal on hover */
+    color: #ffffff;
+  }
+  
+  
+  /* ================================
+     3. HERO SECTION
+  ================================ */
+  
+  .hero {
+    background: linear-gradient(135deg, #eaf6f4 0%, #d0ede8 100%);
+    /* linear-gradient = smooth color transition
+       135deg = diagonal direction
+       starts at #eaf6f4, ends at #d0ede8 */
+    padding: 90px 60px;
+    position: relative;         /* needed so the pattern stays inside */
+    overflow: hidden;           /* hides pattern parts that go outside */
+    min-height: 480px;
+    display: flex;
+    align-items: center;
+  }
+  
+  /* The watermark SVG pattern in background */
+  .hero-pattern {
+    position: absolute;         /* floats above the background */
+    top: 0;
+    right: 0;
+    width: 60%;
+    height: 100%;
+    opacity: 0.08;              /* very faint, like a watermark */
+    pointer-events: none;       /* you can't accidentally click it */
+  }
+  
+  /* The text content in hero */
+  .hero-content {
+    position: relative;         /* sits above the pattern */
+    max-width: 580px;
+  }
+  
+  .hero-tag {
+    font-size: 11px;
+    color: #0a7c6a;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  
+  .hero h1 {
+    font-size: 42px;
+    font-weight: 600;
+    color: #0a4a3f;
+    line-height: 1.3;
+    margin-bottom: 16px;
+  }
+  
+  .hero-desc {
+    font-size: 15px;
+    color: #3a6b63;
+    line-height: 1.8;
+    margin-bottom: 28px;
+  }
+  
+  /* Hero search bar */
+  .hero-search {
+    display: flex;
+    background: #ffffff;
+    border-radius: 8px;
+    overflow: hidden;           /* clips children to rounded corners */
+    border: 1px solid #cccccc;
+    max-width: 480px;
+    box-shadow: 0 4px 16px rgba(10, 124, 106, 0.1);
+    /* box-shadow: x y blur color */
+  }
+  
+  .hero-search input {
+    flex: 1;                    /* takes up all available space */
+    padding: 14px 18px;
+    font-size: 14px;
+    border: none;
+    outline: none;
+    color: #333;
+  }
+  
+  .hero-search button {
+    background: #0a7c6a;
+    color: #ffffff;
+    border: none;
+    padding: 14px 24px;
+    font-size: 14px;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  
+  .hero-search button:hover {
+    background: #085a4d;        /* slightly darker on hover */
+  }
+  
+  .hero-hint {
+    font-size: 11px;
+    color: #5a9a8e;
+    margin-top: 10px;
+  }
+  
+  
+  /* ================================
+     4. ABOUT SECTION
+  ================================ */
+  
+  .about-section {
+    padding: 80px 60px;
+    text-align: center;
+    background: #ffffff;
+  }
+  
+  /* This class is reused across sections */
+  .section-tag {
+    font-size: 11px;
+    color: #0a7c6a;
+    text-transform: uppercase;
+    letter-spacing: 1.5px;
+    font-weight: 600;
+    margin-bottom: 10px;
+  }
+  
+  .about-section h2 {
+    font-size: 30px;
+    font-weight: 600;
+    color: #0a4a3f;
+    margin-bottom: 16px;
+  }
+  
+  .about-desc {
+    font-size: 15px;
+    color: #666666;
+    max-width: 580px;
+    margin: 0 auto 28px;        /* centers the paragraph */
+    line-height: 1.8;
+  }
+  
+  /* Outline button (used in About) */
+  .outline-btn {
+    border: 1.5px solid #0a7c6a;
+    background: transparent;
+    color: #0a7c6a;
+    font-size: 12px;
+    padding: 10px 28px;
+    border-radius: 25px;
+    cursor: pointer;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    transition: all 0.2s;
+  }
+  
+  .outline-btn:hover {
+    background: #0a7c6a;
+    color: #fff;
+  }
+  
+  
+  /* ================================
+     5. FEATURES SECTION
+  ================================ */
+  
+  .features-section {
+    padding: 80px 60px;
+    background: #f4faf8;
+    position: relative;
+    overflow: hidden;
+  }
+  
+  .features-heading {
+    font-size: 30px;
+    font-weight: 600;
+    color: #0a4a3f;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  /* 3 equal columns */
+  .features-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    /* 1fr means "1 fraction of space"
+       So 3 equal columns */
+    gap: 24px;
+  }
+  
+  /* Each feature card */
+  .feat-card {
+    background: #ffffff;
+    border: 1px solid #e0ece9;
+    border-radius: 14px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  /* Card lifts up on hover */
+  .feat-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 32px rgba(10, 124, 106, 0.1);
+  }
+  
+  /* Colored top strip of each card */
+  .feat-card-top {
+    padding: 24px 20px 20px;
+    display: flex;
+    flex-direction: column;     /* stacks icon and text vertically */
+    align-items: flex-start;
+    gap: 8px;
+  }
+  
+  .feat-card-top span {
+    font-size: 13px;
+    font-weight: 500;
+    opacity: 0.65;
+  }
+  
+  /* 3 different top colors */
+  .green-top  { background: linear-gradient(135deg, #c8e6e1, #a8d5cd); color: #0a4a3f; }
+  .purple-top { background: linear-gradient(135deg, #ddd0f0, #c8b8e8); color: #3a1a6a; }
+  .blue-top   { background: linear-gradient(135deg, #c8ddf0, #a8c8e8); color: #0a2a5a; }
+  
+  /* Card body (below the colored strip) */
+  .feat-card-body {
+    padding: 20px;
+  }
+  
+  .feat-card-body h3 {
+    font-size: 16px;
+    font-weight: 600;
+    color: #0a7c6a;
+    margin-bottom: 8px;
+  }
+  
+  .feat-card-body p {
+    font-size: 13px;
+    color: #777777;
+    line-height: 1.7;
+    margin-bottom: 16px;
+  }
+  
+  /* Input + button row inside cards */
+  .feat-input-row {
+    display: flex;
+    gap: 8px;
+  }
+  
+  .feat-input-row input {
+    flex: 1;
+    border: 1px solid #cccccc;
+    border-radius: 7px;
+    padding: 10px 12px;
+    font-size: 13px;
+    color: #333;
+    outline: none;
+    transition: border 0.2s;
+  }
+  
+  /* Input glows teal when you click it */
+  .feat-input-row input:focus {
+    border-color: #0a7c6a;
+  }
+  
+  .feat-input-row button {
+    background: #0a7c6a;
+    color: #ffffff;
+    border: none;
+    border-radius: 7px;
+    padding: 10px 18px;
+    font-size: 13px;
+    cursor: pointer;
+    transition: background 0.2s;
+    white-space: nowrap;
+  }
+  
+  .feat-input-row button:hover {
+    background: #085a4d;
+  }
+  
+  
+  /* ---- Upload Box (Scan Card) ---- */
+  
+  .upload-box {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    border: 2px dashed #0a7c6a;
+    border-radius: 10px;
+    padding: 24px 16px;
+    text-align: center;
+    background: #f3fbf9;
+    cursor: pointer;
+    margin-bottom: 14px;
+    transition: background 0.2s;
+  }
+  
+  .upload-box:hover {
+    background: #e0f5f0;
+  }
+  
+  .upload-box p {
+    font-size: 13px;
+    color: #0a7c6a;
+    font-weight: 500;
+    margin: 0;                  /* overrides the card body p margin */
+  }
+  
+  .upload-box span {
+    font-size: 11px;
+    color: #5a9a8e;
+  }
+  
+  /* OR divider */
+  .or-divider {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 14px;
+  }
+  
+  .or-divider span {
+    flex: 1;
+    height: 1px;
+    background: #dddddd;
+    display: block;
+  }
+  
+  .or-divider p {
+    font-size: 11px;
+    color: #aaaaaa;
+    margin: 0;
+    white-space: nowrap;
+  }
+  
+  
+  /* ================================
+     6. NEWS SECTION
+  ================================ */
+  
+  .news-section {
+    padding: 80px 60px;
+    background: #ffffff;
+  }
+  
+  .news-heading {
+    font-size: 30px;
+    font-weight: 600;
+    color: #0a4a3f;
+    text-align: center;
+    margin-bottom: 40px;
+  }
+  
+  /* 3 equal news columns */
+  .news-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 24px;
+  }
+  
+  .news-card {
+    border: 1px solid #e5e5e5;
+    border-radius: 12px;
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  
+  .news-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 24px rgba(0,0,0,0.08);
+  }
+  
+  /* Placeholder image area */
+  .news-img {
+    height: 140px;
+    background: linear-gradient(135deg, #d0ece8, #b0d8d0);
+  }
+  
+  .news-body {
+    padding: 16px;
+  }
+  
+  .news-cat {
+    font-size: 10px;
+    color: #0a7c6a;
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    margin-bottom: 8px;
+  }
+  
+  .news-body h4 {
+    font-size: 14px;
+    font-weight: 600;
+    color: #333333;
+    line-height: 1.5;
+    margin-bottom: 8px;
+  }
+  
+  .news-date {
+    font-size: 11px;
+    color: #aaaaaa;
+  }
+  
+  
+  /* ================================
+     7. FOOTER
+  ================================ */
+  
+  footer {
+    background: #0a3d35;        /* dark teal */
+  }
+  
+  .footer-grid {
+    display: grid;
+    grid-template-columns: 1.8fr 1fr 1fr 1fr;
+    /* first column is wider than the rest */
+    gap: 32px;
+    padding: 60px 60px 40px;
+  }
+  
+  .footer-logo {
+    font-size: 18px;
+    font-weight: 600;
+    color: #ffffff;
+    letter-spacing: 1.5px;
+    margin-bottom: 12px;
+  }
+  
+  .footer-tagline {
+    font-size: 13px;
+    color: rgba(255,255,255,0.45);
+    line-height: 1.8;
+  }
+  
+  .footer-col-title {
+    font-size: 11px;
+    color: rgba(255,255,255,0.55);
+    text-transform: uppercase;
+    letter-spacing: 0.8px;
+    font-weight: 600;
+    margin-bottom: 14px;
+  }
+  
+  .footer-col a {
+    display: block;             /* each link on its own line */
+    font-size: 13px;
+    color: rgba(255,255,255,0.4);
+    text-decoration: none;
+    margin-bottom: 8px;
+    transition: color 0.2s;
+  }
+  
+  .footer-col a:hover {
+    color: #ffffff;
+  }
+  
+  /* Very bottom strip */
+  .footer-bottom {
+    background: #072e28;
+    padding: 16px 60px;
+    text-align: center;
+  }
+  
+  .footer-bottom p {
+    font-size: 12px;
+    color: rgba(255,255,255,0.3);
+  }
+  
+  
+  /* ================================
+     8. RESULT BOX (AI Answers)
+     This is where AI results will show
+     after the user searches
+  ================================ */
+  
+  .result-box {
+    margin-top: 14px;
+    /* starts empty, JS will fill it */
+  }
+  
+  /* This class gets added by JS when
+     results are ready */
+  .result-box.has-result {
+    background: #eaf6f3;
+    border: 1px solid #b5ddd6;
+    border-radius: 10px;
+    padding: 16px;
+    font-size: 13px;
+    color: #0a4a3f;
+    line-height: 1.8;
+  }
+  
+  /* Loading spinner animation */
+  .loading {
+    font-size: 13px;
+    color: #0a7c6a;
+    padding: 12px 0;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+  
+  .loading::before {
+    content: '';
+    width: 16px;
+    height: 16px;
+    border: 2px solid #b5ddd6;
+    border-top-color: #0a7c6a;
+    border-radius: 50%;
+    animation: spin 0.8s linear infinite;
+    /* spin animation defined below */
+  }
+  
+  @keyframes spin {
+    to { transform: rotate(360deg); }
+    /* rotates 360 degrees continuously */
+  }
+
+  /* ================================
+   AUTH PAGE (Login / Signup)
+================================ */
+
+.auth-page {
+  display: flex;
+  min-height: 100vh;
+}
+
+/* Left green side */
+.auth-left {
+  width: 45%;
+  background: linear-gradient(135deg, #0a7c6a 0%, #085a4d 100%);
+  padding: 60px 50px;
+  display: flex;
+  align-items: center;
+  position: relative;
+  overflow: hidden;
+}
+
+.auth-pattern {
+  position: absolute;
+  top: 0;
+  right: 0;
+  width: 100%;
+  height: 100%;
+  opacity: 0.1;
+  pointer-events: none;
+}
+
+.auth-brand {
+  position: relative;
+  z-index: 1;
+}
+
+.auth-brand h2 {
+  font-size: 26px;
+  font-weight: 600;
+  color: #ffffff;
+  margin: 28px 0 12px;
+  line-height: 1.3;
+}
+
+.auth-brand p {
+  font-size: 14px;
+  color: rgba(255,255,255,0.7);
+  line-height: 1.8;
+  margin-bottom: 32px;
+}
+
+.auth-features {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.auth-feature {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+}
+
+.auth-feature-icon {
+  width: 24px;
+  height: 24px;
+  background: rgba(255,255,255,0.2);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+  color: #ffffff;
+  flex-shrink: 0;
+}
+
+.auth-feature span {
+  font-size: 13px;
+  color: rgba(255,255,255,0.85);
+}
+
+/* Right white side */
+.auth-right {
+  flex: 1;
+  padding: 60px 50px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  background: #ffffff;
+}
+
+/* Tab buttons */
+.auth-tabs {
+  display: flex;
+  gap: 0;
+  margin-bottom: 36px;
+  border-bottom: 2px solid #eeeeee;
+}
+
+.auth-tab {
+  background: none;
+  border: none;
+  padding: 12px 28px;
+  font-size: 15px;
+  font-weight: 500;
+  color: #aaaaaa;
+  cursor: pointer;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  transition: all 0.2s;
+}
+
+.auth-tab.active {
+  color: #0a7c6a;
+  border-bottom-color: #0a7c6a;
+}
+
+/* Forms */
+.auth-form h3 {
+  font-size: 24px;
+  font-weight: 600;
+  color: #0a4a3f;
+  margin-bottom: 6px;
+}
+
+.auth-subtitle {
+  font-size: 14px;
+  color: #888888;
+  margin-bottom: 28px;
+}
+
+.form-group {
+  margin-bottom: 20px;
+}
+
+.form-group label {
+  display: block;
+  font-size: 13px;
+  font-weight: 500;
+  color: #444444;
+  margin-bottom: 7px;
+}
+
+.form-group input {
+  width: 100%;
+  border: 1.5px solid #dddddd;
+  border-radius: 8px;
+  padding: 12px 16px;
+  font-size: 14px;
+  color: #333;
+  outline: none;
+  transition: border 0.2s;
+}
+
+.form-group input:focus {
+  border-color: #0a7c6a;
+}
+
+.auth-error {
+  font-size: 13px;
+  color: #e53935;
+  margin-bottom: 14px;
+  min-height: 18px;
+}
+
+.auth-submit-btn {
+  width: 100%;
+  background: #0a7c6a;
+  color: #ffffff;
+  border: none;
+  border-radius: 8px;
+  padding: 14px;
+  font-size: 15px;
+  font-weight: 500;
+  cursor: pointer;
+  transition: background 0.2s;
+  margin-bottom: 20px;
+}
+
+.auth-submit-btn:hover {
+  background: #085a4d;
+}
+
+.auth-switch {
+  text-align: center;
+  font-size: 13px;
+  color: #888888;
+}
+
+.auth-switch span {
+  color: #0a7c6a;
+  font-weight: 500;
+  cursor: pointer;
+  text-decoration: underline;
+}
+
+.hidden {
+  display: none;
+}
+
+/* Navbar user info */
+.nav-user {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.nav-user-name {
+  font-size: 13px;
+  color: #0a7c6a;
+  font-weight: 500;
+}
+
+.logout-btn {
+  border: 1.5px solid #e53935;
+  background: transparent;
+  color: #e53935;
+  font-size: 12px;
+  padding: 6px 14px;
+  border-radius: 25px;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.logout-btn:hover {
+  background: #e53935;
+  color: #fff;
+}

@@ -1,0 +1,807 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Pharmer — Hospitals Near Me</title>
+  <link rel="stylesheet" href="style.css"/>
+  <!-- Leaflet — free map library, no API key needed! -->
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+  <style>
+    /* ---- Page Layout ---- */
+    .hospitals-page {
+      min-height: 100vh;
+      background: #f4faf8;
+    }
+
+    /* ---- Hero ---- */
+    .hospitals-hero {
+      background: linear-gradient(135deg, #0a7c6a 0%, #085a4d 100%);
+      padding: 50px 60px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hospitals-hero-pattern {
+      position: absolute;
+      top: 0; right: 0;
+      width: 50%; height: 100%;
+      opacity: 0.07;
+      pointer-events: none;
+    }
+
+    .hospitals-hero-content {
+      position: relative;
+    }
+
+    .hospitals-hero h1 {
+      font-size: 36px;
+      font-weight: 600;
+      color: #ffffff;
+      margin-bottom: 10px;
+    }
+
+    .hospitals-hero p {
+      font-size: 15px;
+      color: rgba(255,255,255,0.75);
+      margin-bottom: 28px;
+    }
+
+    /* ---- Search Box ---- */
+    .location-search-box {
+      display: flex;
+      gap: 12px;
+      max-width: 600px;
+      flex-wrap: wrap;
+    }
+
+    .location-input-wrap {
+      flex: 1;
+      display: flex;
+      background: #ffffff;
+      border-radius: 8px;
+      overflow: hidden;
+      min-width: 260px;
+    }
+
+    .location-input-wrap input {
+      flex: 1;
+      border: none;
+      outline: none;
+      padding: 14px 18px;
+      font-size: 14px;
+      color: #333;
+    }
+
+    .search-hospitals-btn {
+      background: #0a4a3f;
+      color: #ffffff;
+      border: none;
+      padding: 14px 22px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: background 0.2s;
+      white-space: nowrap;
+    }
+
+    .search-hospitals-btn:hover {
+      background: #062e26;
+    }
+
+    .locate-me-btn {
+      background: rgba(255,255,255,0.15);
+      border: 1.5px solid rgba(255,255,255,0.5);
+      color: #ffffff;
+      padding: 14px 20px;
+      border-radius: 8px;
+      font-size: 14px;
+      cursor: pointer;
+      transition: all 0.2s;
+      white-space: nowrap;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .locate-me-btn:hover {
+      background: rgba(255,255,255,0.25);
+    }
+
+    /* ---- Main content ---- */
+    .hospitals-main {
+      padding: 32px 60px;
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 24px;
+      align-items: start;
+    }
+
+    /* ---- Hospital List ---- */
+    .hospital-list-wrap {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e0ece9;
+      overflow: hidden;
+    }
+
+    .hospital-list-header {
+      padding: 18px 20px;
+      border-bottom: 1px solid #e0ece9;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .hospital-list-header h3 {
+      font-size: 16px;
+      font-weight: 600;
+      color: #0a4a3f;
+    }
+
+    .hospital-count {
+      font-size: 12px;
+      color: #0a7c6a;
+      background: #eaf6f3;
+      padding: 4px 10px;
+      border-radius: 20px;
+      font-weight: 500;
+    }
+
+    .hospital-list {
+      max-height: 560px;
+      overflow-y: auto;
+    }
+
+    .hospital-card {
+      padding: 16px 20px;
+      border-bottom: 1px solid #f0f0f0;
+      cursor: pointer;
+      transition: background 0.15s;
+    }
+
+    .hospital-card:hover {
+      background: #f4faf8;
+    }
+
+    .hospital-card.active {
+      background: #eaf6f3;
+      border-left: 3px solid #0a7c6a;
+    }
+
+    .hospital-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      margin-bottom: 6px;
+    }
+
+    .hospital-name {
+      font-size: 14px;
+      font-weight: 600;
+      color: #0a4a3f;
+      flex: 1;
+      margin-right: 10px;
+    }
+
+    .hospital-type {
+      font-size: 10px;
+      padding: 2px 8px;
+      border-radius: 20px;
+      background: #eaf6f3;
+      color: #0a7c6a;
+      white-space: nowrap;
+      font-weight: 500;
+    }
+
+    .hospital-address {
+      font-size: 12px;
+      color: #888;
+      margin-bottom: 10px;
+      line-height: 1.5;
+    }
+
+    .hospital-card-bottom {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .directions-btn {
+      background: #0a7c6a;
+      color: #fff;
+      border: none;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: background 0.2s;
+    }
+
+    .directions-btn:hover {
+      background: #085a4d;
+    }
+
+    .call-btn {
+      background: transparent;
+      color: #0a7c6a;
+      border: 1px solid #0a7c6a;
+      border-radius: 6px;
+      padding: 6px 14px;
+      font-size: 12px;
+      cursor: pointer;
+      transition: all 0.2s;
+    }
+
+    .call-btn:hover {
+      background: #0a7c6a;
+      color: #fff;
+    }
+
+    /* ---- Map ---- */
+    .map-wrap {
+      background: #ffffff;
+      border-radius: 14px;
+      border: 1px solid #e0ece9;
+      overflow: hidden;
+      position: sticky;
+      top: 80px;
+    }
+
+    #map {
+      height: 560px;
+      width: 100%;
+    }
+
+    /* ---- Empty / Loading states ---- */
+    .list-placeholder {
+      padding: 50px 20px;
+      text-align: center;
+      color: #aaa;
+    }
+
+    .list-placeholder-icon {
+      font-size: 40px;
+      margin-bottom: 12px;
+    }
+
+    .list-placeholder p {
+      font-size: 14px;
+      color: #888;
+      line-height: 1.7;
+    }
+
+    .list-loading {
+      padding: 30px 20px;
+      text-align: center;
+      color: #0a7c6a;
+      font-size: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+
+    .list-loading::before {
+      content: '';
+      width: 18px;
+      height: 18px;
+      border: 2px solid #b5ddd6;
+      border-top-color: #0a7c6a;
+      border-radius: 50%;
+      animation: spin 0.8s linear infinite;
+    }
+
+    @keyframes spin {
+      to { transform: rotate(360deg); }
+    }
+
+    /* ---- Responsive ---- */
+    @media (max-width: 900px) {
+      .hospitals-main {
+        grid-template-columns: 1fr;
+        padding: 20px;
+      }
+      .hospitals-hero {
+        padding: 36px 20px;
+      }
+      .hospitals-hero h1 {
+        font-size: 26px;
+      }
+    }
+  </style>
+</head>
+<body class="hospitals-page">
+
+  <!-- NAVBAR -->
+  <nav class="navbar">
+    <div class="logo">
+      <div class="logo-icon">
+        <svg viewBox="0 0 24 24"><path d="M19 3H5a2 2 0 00-2 2v14a2 2 0 002 2h14a2 2 0 002-2V5a2 2 0 00-2-2zm-7 3a1 1 0 011 1v3h3a1 1 0 010 2h-3v3a1 1 0 01-2 0v-3H8a1 1 0 010-2h3V7a1 1 0 011-1z"/></svg>
+      </div>
+      <span class="logo-text">PHARMER</span>
+    </div>
+    <ul class="nav-links">
+      <li><a href="index.html">Home</a></li>
+      <li><a href="index.html#features">Medicine Search</a></li>
+      <li><a href="index.html#features">Symptom Checker</a></li>
+      <li><a href="hospitals.html" style="color:#0a7c6a; font-weight:600">Hospitals Near Me</a></li>
+      <li><a href="index.html#contact">Contact Us</a></li>
+    </ul>
+    <div class="nav-right" id="navRight">
+      <!-- User info injected by JS -->
+    </div>
+  </nav>
+
+  <!-- HERO -->
+  <div class="hospitals-hero">
+    <svg class="hospitals-hero-pattern" viewBox="0 0 600 300" preserveAspectRatio="xMidYMid slice">
+      <ellipse cx="480" cy="60" rx="55" ry="22" fill="none" stroke="#fff" stroke-width="3" transform="rotate(-30 480 60)"/>
+      <ellipse cx="550" cy="160" rx="44" ry="18" fill="none" stroke="#fff" stroke-width="3" transform="rotate(20 550 160)"/>
+      <rect x="500" y="100" width="40" height="17" rx="8" fill="none" stroke="#fff" stroke-width="2.5"/>
+      <line x1="470" y1="130" x2="510" y2="130" stroke="#fff" stroke-width="4"/>
+      <line x1="490" y1="110" x2="490" y2="150" stroke="#fff" stroke-width="4"/>
+      <circle cx="430" cy="220" r="36" fill="none" stroke="#fff" stroke-width="2" stroke-dasharray="6 4"/>
+    </svg>
+    <div class="hospitals-hero-content">
+      <h1>Find Hospitals Near You</h1>
+      <p>Type your city, area or address — we'll show you the nearest hospitals instantly.</p>
+
+      <div class="location-search-box">
+        <div class="location-input-wrap">
+          <input
+            type="text"
+            id="locationInput"
+            placeholder="e.g. Connaught Place Delhi, Bandra Mumbai..."
+          />
+          <button class="search-hospitals-btn" onclick="searchHospitals()">
+            Find Hospitals
+          </button>
+        </div>
+        <button class="locate-me-btn" onclick="useMyLocation()">
+          📍 Use My Location
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- MAIN: List + Map -->
+  <div class="hospitals-main">
+
+    <!-- Left: Hospital List -->
+    <div class="hospital-list-wrap">
+      <div class="hospital-list-header">
+        <h3>Nearby Hospitals</h3>
+        <span class="hospital-count" id="hospitalCount">0 found</span>
+      </div>
+      <div class="hospital-list" id="hospitalList">
+        <div class="list-placeholder">
+          <div class="list-placeholder-icon">🏥</div>
+          <p>Enter your location above<br>to find hospitals near you</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- Right: Map -->
+    <div class="map-wrap">
+      <div id="map"></div>
+    </div>
+
+  </div>
+
+  <!-- Leaflet JS — free map, no API key! -->
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+  <script>
+    // ============================================
+    //   AUTH CHECK
+    // ============================================
+    function checkAuth() {
+      const token = localStorage.getItem("pharmer_token");
+      const user  = JSON.parse(localStorage.getItem("pharmer_user") || "null");
+
+      if (!token || !user) {
+        window.location.href = "auth.html";
+        return;
+      }
+
+      document.getElementById("navRight").innerHTML = `
+        <div class="nav-user">
+          <span class="nav-user-name">Hi, ${user.name.split(" ")[0]}!</span>
+          <button class="logout-btn" onclick="logout()">Logout</button>
+        </div>
+      `;
+    }
+
+    function logout() {
+      localStorage.removeItem("pharmer_token");
+      localStorage.removeItem("pharmer_user");
+      window.location.href = "auth.html";
+    }
+
+    checkAuth();
+
+
+    // ============================================
+    //   MAP SETUP
+    //   Initialize Leaflet map centered on India
+    // ============================================
+
+    const map = L.map("map").setView([20.5937, 78.9629], 5);
+
+    // OpenStreetMap tiles — completely free!
+    L.tileLayer("https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png", {
+      attribution: "© OpenStreetMap contributors"
+    }).addTo(map);
+
+    // Store markers so we can clear them later
+    let markers = [];
+
+    // Custom red hospital marker
+    const hospitalIcon = L.divIcon({
+      className: "",
+      html: `<div style="
+        background: #e53935;
+        color: white;
+        width: 32px;
+        height: 32px;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      ">
+        <span style="transform:rotate(45deg); font-size:14px;">🏥</span>
+      </div>`,
+      iconSize: [32, 32],
+      iconAnchor: [16, 32],
+      popupAnchor: [0, -32]
+    });
+
+    // Blue "you are here" marker
+    const userIcon = L.divIcon({
+      className: "",
+      html: `<div style="
+        background: #0a7c6a;
+        color: white;
+        width: 36px;
+        height: 36px;
+        border-radius: 50%;
+        border: 3px solid #fff;
+        box-shadow: 0 2px 8px rgba(0,0,0,0.3);
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-size: 16px;
+      ">📍</div>`,
+      iconSize: [36, 36],
+      iconAnchor: [18, 18]
+    });
+
+
+    // ============================================
+    //   FUNCTION: clearMarkers
+    //   Removes all old markers from map
+    // ============================================
+
+    function clearMarkers() {
+      markers.forEach(m => map.removeLayer(m));
+      markers = [];
+    }
+
+
+    // ============================================
+    //   FUNCTION: searchHospitals
+    //   Takes location text → finds coordinates
+    //   → finds hospitals nearby
+    // ============================================
+
+    async function searchHospitals() {
+      const location = document.getElementById("locationInput").value.trim();
+
+      if (!location) {
+        alert("Please enter a location first!");
+        return;
+      }
+
+      showListLoading();
+
+      try {
+        // Step 1: Convert location text to coordinates
+        // Using Nominatim — completely free!
+        const geoRes = await fetch(
+          `https://nominatim.openstreetmap.org/search?q=${encodeURIComponent(location)}&format=json&limit=1`,
+          { headers: { "Accept-Language": "en" } }
+        );
+        const geoData = await geoRes.json();
+
+        if (!geoData.length) {
+          showError("Location not found! Try being more specific e.g. 'Andheri Mumbai'");
+          return;
+        }
+
+        const lat = parseFloat(geoData[0].lat);
+        const lon = parseFloat(geoData[0].lon);
+
+        // Step 2: Find hospitals near those coordinates
+        await findHospitalsNearby(lat, lon, location);
+
+      } catch (error) {
+        showError("Something went wrong. Please check your internet connection.");
+      }
+    }
+
+
+    // ============================================
+    //   FUNCTION: useMyLocation
+    //   Uses browser GPS to get user location
+    // ============================================
+
+    function useMyLocation() {
+      if (!navigator.geolocation) {
+        alert("Your browser doesn't support location access!");
+        return;
+      }
+
+      showListLoading();
+
+      navigator.geolocation.getCurrentPosition(
+        async (position) => {
+          const lat = position.coords.latitude;
+          const lon = position.coords.longitude;
+
+          // Reverse geocode to get area name
+          try {
+            const res  = await fetch(`https://nominatim.openstreetmap.org/reverse?lat=${lat}&lon=${lon}&format=json`);
+            const data = await res.json();
+            const name = data.address?.suburb || data.address?.city || "Your Location";
+            document.getElementById("locationInput").value = name;
+          } catch {}
+
+          await findHospitalsNearby(lat, lon, "Your Location");
+        },
+        (error) => {
+          showError("Could not access your location. Please type it manually.");
+        }
+      );
+    }
+
+
+    // ============================================
+    //   FUNCTION: findHospitalsNearby
+    //   Uses Overpass API to find hospitals
+    //   within 5km of given coordinates
+    // ============================================
+
+    async function findHospitalsNearby(lat, lon, locationName) {
+      try {
+        // Overpass API query — finds hospitals in 5km radius
+        // This is completely free!
+        const radius = 5000; // 5 kilometers
+        const query = `
+          [out:json][timeout:25];
+          (
+            node["amenity"="hospital"](around:${radius},${lat},${lon});
+            way["amenity"="hospital"](around:${radius},${lat},${lon});
+            node["amenity"="clinic"](around:${radius},${lat},${lon});
+            way["amenity"="clinic"](around:${radius},${lat},${lon});
+          );
+          out body;
+          >;
+          out skel qt;
+        `;
+
+        const res  = await fetch("https://overpass-api.de/api/interpreter", {
+          method: "POST",
+          body: query
+        });
+        const data = await res.json();
+
+        // Filter only items with coordinates
+        const hospitals = data.elements.filter(e => e.lat && e.lon);
+
+        if (!hospitals.length) {
+          showError("No hospitals found nearby. Try a different location or increase the search area.");
+          return;
+        }
+
+        // Show on map and list
+        displayHospitals(hospitals, lat, lon);
+
+      } catch (error) {
+        showError("Could not fetch hospitals. Please try again.");
+      }
+    }
+
+
+    // ============================================
+    //   FUNCTION: displayHospitals
+    //   Shows hospitals on map + list
+    // ============================================
+
+    function displayHospitals(hospitals, userLat, userLon) {
+      clearMarkers();
+
+      // Add user location marker
+      const userMarker = L.marker([userLat, userLon], { icon: userIcon })
+        .addTo(map)
+        .bindPopup("<strong>📍 Your Location</strong>");
+      markers.push(userMarker);
+
+      // Center map on user location
+      map.setView([userLat, userLon], 14);
+
+      // Update count
+      document.getElementById("hospitalCount").textContent = `${hospitals.length} found`;
+
+      // Build the list HTML
+      let listHTML = "";
+
+      hospitals.forEach((hospital, index) => {
+        const name    = hospital.tags?.name || "Hospital / Clinic";
+        const type    = hospital.tags?.amenity === "hospital" ? "Hospital" : "Clinic";
+        const address = buildAddress(hospital.tags);
+        const phone   = hospital.tags?.phone || hospital.tags?.["contact:phone"] || "";
+
+        // Calculate distance from user
+        const dist = getDistance(userLat, userLon, hospital.lat, hospital.lon);
+
+        // Add marker on map
+        const marker = L.marker([hospital.lat, hospital.lon], { icon: hospitalIcon })
+          .addTo(map)
+          .bindPopup(`
+            <div style="min-width:180px">
+              <strong style="color:#0a4a3f">${name}</strong><br>
+              <span style="font-size:12px;color:#888">${type}</span><br>
+              ${address ? `<span style="font-size:12px">${address}</span><br>` : ""}
+              <span style="font-size:12px;color:#0a7c6a">${dist} away</span>
+            </div>
+          `);
+        markers.push(marker);
+
+        // Build list card
+        listHTML += `
+          <div class="hospital-card" id="hcard-${index}" onclick="focusHospital(${index}, ${hospital.lat}, ${hospital.lon})">
+            <div class="hospital-card-top">
+              <div class="hospital-name">${name}</div>
+              <span class="hospital-type">${type}</span>
+            </div>
+            <div class="hospital-address">
+              ${address || "Address not available"}
+              <br>
+              <span style="color:#0a7c6a; font-weight:500">${dist} away</span>
+            </div>
+            <div class="hospital-card-bottom">
+              <button class="directions-btn" onclick="openDirections(${hospital.lat}, ${hospital.lon}, event)">
+                Get Directions
+              </button>
+              ${phone ? `<button class="call-btn" onclick="callHospital('${phone}', event)">Call</button>` : ""}
+            </div>
+          </div>
+        `;
+      });
+
+      document.getElementById("hospitalList").innerHTML = listHTML;
+    }
+
+
+    // ============================================
+    //   FUNCTION: focusHospital
+    //   When user clicks a hospital card
+    //   zoom map to that hospital
+    // ============================================
+
+    function focusHospital(index, lat, lon) {
+      // Remove active from all cards
+      document.querySelectorAll(".hospital-card").forEach(c => c.classList.remove("active"));
+
+      // Add active to clicked card
+      document.getElementById(`hcard-${index}`).classList.add("active");
+
+      // Zoom map to hospital
+      map.setView([lat, lon], 16);
+
+      // Open its popup
+      markers[index + 1].openPopup(); // +1 because index 0 is user marker
+    }
+
+
+    // ============================================
+    //   FUNCTION: openDirections
+    //   Opens Google Maps with directions
+    // ============================================
+
+    function openDirections(lat, lon, event) {
+      event.stopPropagation(); // don't trigger card click
+      window.open(`https://www.google.com/maps/dir/?api=1&destination=${lat},${lon}`, "_blank");
+    }
+
+
+    // ============================================
+    //   FUNCTION: callHospital
+    // ============================================
+
+    function callHospital(phone, event) {
+      event.stopPropagation();
+      window.location.href = `tel:${phone}`;
+    }
+
+
+    // ============================================
+    //   HELPER: buildAddress
+    //   Builds a readable address from tags
+    // ============================================
+
+    function buildAddress(tags) {
+      if (!tags) return "";
+      const parts = [
+        tags["addr:street"],
+        tags["addr:suburb"],
+        tags["addr:city"],
+        tags["addr:state"]
+      ].filter(Boolean);
+      return parts.join(", ");
+    }
+
+
+    // ============================================
+    //   HELPER: getDistance
+    //   Calculates distance between 2 coordinates
+    //   Returns a readable string like "1.2 km"
+    // ============================================
+
+    function getDistance(lat1, lon1, lat2, lon2) {
+      const R    = 6371; // Earth radius in km
+      const dLat = (lat2 - lat1) * Math.PI / 180;
+      const dLon = (lon2 - lon1) * Math.PI / 180;
+      const a    =
+        Math.sin(dLat/2) * Math.sin(dLat/2) +
+        Math.cos(lat1 * Math.PI / 180) *
+        Math.cos(lat2 * Math.PI / 180) *
+        Math.sin(dLon/2) * Math.sin(dLon/2);
+      const c    = 2 * Math.atan2(Math.sqrt(a), Math.sqrt(1-a));
+      const dist = R * c;
+
+      if (dist < 1) return `${Math.round(dist * 1000)} m`;
+      return `${dist.toFixed(1)} km`;
+    }
+
+
+    // ============================================
+    //   HELPER: showListLoading
+    // ============================================
+
+    function showListLoading() {
+      document.getElementById("hospitalList").innerHTML =
+        `<div class="list-loading">Finding hospitals nearby...</div>`;
+      document.getElementById("hospitalCount").textContent = "Searching...";
+    }
+
+
+    // ============================================
+    //   HELPER: showError
+    // ============================================
+
+    function showError(msg) {
+      document.getElementById("hospitalList").innerHTML = `
+        <div class="list-placeholder">
+          <div class="list-placeholder-icon">😕</div>
+          <p>${msg}</p>
+        </div>
+      `;
+      document.getElementById("hospitalCount").textContent = "0 found";
+    }
+
+
+    // ============================================
+    //   ENTER KEY support
+    // ============================================
+
+    document.getElementById("locationInput").addEventListener("keydown", function(e) {
+      if (e.key === "Enter") searchHospitals();
+    });
+
+  </script>
+</body>
+</html>
