@@ -3,12 +3,12 @@
 // ============================================
 
 // Groq — for medicine search and symptom checker (text)
-const GROQ_KEY   = "YOUR_GROQ_API_KEY";
+const GROQ_KEY   = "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";
 const GROQ_URL   = "https://api.groq.com/openai/v1/chat/completions";
 const GROQ_MODEL = "llama-3.3-70b-versatile";
 
 // Gemini — for image scanning only
-const GEMINI_KEY = "YOUR_GEMINI_API_KEY";
+const GEMINI_KEY = "AIzaSyCPjLpNDqP0oSPXyEye3gWFg8SqHSSZ4jk";
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`;
 
 const SERVER = "https://pharmer.onrender.com";
