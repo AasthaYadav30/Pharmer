@@ -12,7 +12,7 @@ const fs      = require("fs");
 const path    = require("path");
 
 const app    = express();
-const PORT   = 3000;
+const PORT = process.env.PORT || 3000;
 
 // This is our secret key for making tokens
 // In a real project keep this very secret!
