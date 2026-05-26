@@ -3,7 +3,7 @@
 //   Handles Login and Signup from frontend
 // ============================================
 
-const SERVER = "http://localhost:3000";
+const SERVER = "https://pharmer.onrender.com";
 
 
 // ============================================
