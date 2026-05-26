@@ -11,7 +11,7 @@ const GROQ_MODEL = "llama-3.3-70b-versatile";
 const GEMINI_KEY = "YOUR_GEMINI_API_KEY";
 const GEMINI_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-2.0-flash:generateContent?key=${GEMINI_KEY}`;
 
-const SERVER = "http://localhost:3000";
+const SERVER = "";
 
 
 // ============================================
